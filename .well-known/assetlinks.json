@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.quiztrap.oyun",
+      "sha256_cert_fingerprints": ["2D:4C:C9:B5:D3:8F:AE:50:D1:0F:51:5C:42:6D:1E:F0:29:3F:29:0E:7B:92:A1:19:10:64:AD:25:9C:CB:62:3A"]
+    }
+  }
+]

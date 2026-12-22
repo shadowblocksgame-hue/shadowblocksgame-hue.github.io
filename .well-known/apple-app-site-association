@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["66AKV86L79.com.quiztrap.oyun"],
+        "components": [{ "/": "/qt/*" }]
+      }
+    ]
+  }
+}

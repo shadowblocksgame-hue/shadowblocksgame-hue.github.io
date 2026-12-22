@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Trap</title>
+<meta name="description" content="1v1 quiz duel. Set the trap, trust your brain!">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#33215f">
+<meta property="og:title" content="Quiz Trap ⚔️ 1v1">
+<meta property="og:description" content="Seni düelloya çağırıyorum! · I challenge you to a quiz duel!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shadowblocksgame-hue.github.io/qt/">
+<meta property="og:image" content="https://shadowblocksgame-hue.github.io/qt/icon.png">
+<link rel="icon" href="icon.png">
+<script>
+// Bağlantıdaki kod: yalnızca 6 harf/rakam kabul edilir, başka hiçbir şey sayfaya yazılmaz.
+var CODE = (function () {
+  var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (c.length === 8 && c.indexOf('QT') === 0) c = c.slice(2);
+  return c.length === 6 ? c : '';
+})();
+var DEEP = 'quiztrap://qt' + (CODE ? '?c=' + CODE : '');
+// iPhone Safari'nin üstte gösterdiği "Aç / İndir" şeridi
+document.write('<meta name="apple-itunes-app" content="app-id=6844036761, app-argument=' + DEEP + '">');
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    color: #fff; background: #0d0d21 linear-gradient(#5a35b0, #0d0d21) no-repeat;
+    font: 18px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+  main { width: 100%; max-width: 420px; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+  h1 { margin: 20px 0 6px; font-size: 30px; line-height: 1.2; }
+  p { color: #cfc9ee; }
+  .code { margin: 24px 0; padding: 18px; border-radius: 22px; background: #302b54; }
+  .code b { display: block; margin: 4px 0 12px; font-size: 38px; letter-spacing: 2px; }
+  a, button { display: block; width: 100%; padding: 17px; border: 0; border-radius: 20px; font: inherit; font-weight: 800;
+    font-size: 20px; text-decoration: none; cursor: pointer; color: #211c3d; }
+  a + a, .row { margin-top: 14px; }
+  #get, .store { background: #ffc23d; }
+  #open { background: #42b8ff; }
+  #copy { background: rgba(255,255,255,.14); color: #fff; font-size: 17px; padding: 13px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  small { display: block; margin-top: 18px; color: #bdb7e6; font-size: 15px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Quiz Trap" width="112" height="112" onerror="this.remove()">
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <div class="code" id="box" hidden>
+    <span id="label"></span>
+    <b id="code"></b>
+    <button id="copy" type="button"></button>
+  </div>
+  <div class="row">
+    <a id="open"></a>
+    <a id="get"></a>
+    <a class="store" id="play" hidden>Google Play</a>
+    <a class="store" id="apple" hidden>App Store</a>
+  </div>
+  <small id="how"></small>
+</main>
+<script>
+var T = {
+  tr: ['Düelloya çağrıldın!', 'Quiz Trap: tuzağını kur, bilgine güven.', 'Arkadaşının kodu', 'Kodu kopyala', 'Kopyalandı ✓', 'Oyunu aç', 'Oyunu indir', 'İndirdikten sonra bu sayfaya dönüp "Oyunu aç"a bas ya da kodu Çevrimiçi oyna ekranına yaz.'],
+  en: ["You've been challenged!", 'Quiz Trap: set the trap, trust your brain.', "Your friend's code", 'Copy code', 'Copied ✓', 'Open the game', 'Get the game', 'After installing, come back here and tap "Open the game", or enter the code under Play online.'],
+  es: ['¡Te han retado!', 'Quiz Trap: pon la trampa y confía en ti.', 'Código de tu amigo', 'Copiar código', 'Copiado ✓', 'Abrir el juego', 'Descargar el juego', 'Tras instalarlo, vuelve aquí y toca «Abrir el juego», o escribe el código en Jugar en línea.'],
+  de: ['Du wurdest herausgefordert!', 'Quiz Trap: Stell die Falle, vertrau deinem Wissen.', 'Code deines Freundes', 'Code kopieren', 'Kopiert ✓', 'Spiel öffnen', 'Spiel laden', 'Komm nach der Installation hierher zurück und tippe auf „Spiel öffnen“ oder gib den Code unter Online spielen ein.'],
+  fr: ['On te défie !', 'Quiz Trap : tends le piège, fais-toi confiance.', 'Code de ton ami', 'Copier le code', 'Copié ✓', 'Ouvrir le jeu', 'Télécharger le jeu', "Après l'installation, reviens ici et touche « Ouvrir le jeu », ou saisis le code dans Jouer en ligne."],
+  pt: ['Você foi desafiado!', 'Quiz Trap: arme a armadilha, confie em você.', 'Código do seu amigo', 'Copiar código', 'Copiado ✓', 'Abrir o jogo', 'Baixar o jogo', 'Depois de instalar, volte aqui e toque em "Abrir o jogo" ou digite o código em Jogar online.'],
+  it: ['Ti hanno sfidato!', 'Quiz Trap: tendi la trappola, fidati di te.', 'Codice del tuo amico', 'Copia codice', 'Copiato ✓', 'Apri il gioco', 'Scarica il gioco', 'Dopo l\'installazione torna qui e tocca "Apri il gioco", oppure inserisci il codice in Gioca online.']
+};
+var lang = 'en', prefs = navigator.languages || [navigator.language || 'en'];
+for (var i = 0; i < prefs.length; i++) { var k = prefs[i].slice(0, 2).toLowerCase(); if (T[k]) { lang = k; break; } }
+var t = T[lang], $ = function (id) { return document.getElementById(id); };
+document.documentElement.lang = lang;
+$('title').textContent = t[0]; $('sub').textContent = t[1]; $('label').textContent = t[2];
+$('copy').textContent = t[3]; $('open').textContent = t[5]; $('get').textContent = t[6]; $('how').textContent = t[7];
+if (CODE) { $('box').hidden = false; $('code').textContent = 'QT-' + CODE; }
+
+var PLAY = 'https://play.google.com/store/apps/details?id=com.quiztrap.oyun';
+var APPLE = 'https://apps.apple.com/app/id6844036761';
+var ua = navigator.userAgent, android = /Android/i.test(ua);
+var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+function copy() {
+  if (!CODE || !navigator.clipboard) return Promise.resolve(false);
+  return navigator.clipboard.writeText('QT-' + CODE).then(function () { return true; }, function () { return false; });
+}
+$('copy').onclick = function () {
+  copy().then(function (ok) {
+    if (ok) { $('copy').textContent = t[4]; return; }
+    var r = document.createRange(); r.selectNodeContents($('code'));
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+};
+if (android) {
+  $('open').href = 'intent://qt' + (CODE ? '?c=' + CODE : '') + '#Intent;scheme=quiztrap;package=com.quiztrap.oyun;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+  $('get').href = PLAY;
+} else if (ios) {
+  $('open').href = DEEP;
+  $('get').href = APPLE;
+} else {
+  $('open').hidden = $('get').hidden = true;
+  $('play').hidden = $('apple').hidden = false;
+  $('play').href = PLAY; $('apple').href = APPLE;
+}
+$('get').addEventListener('click', copy);
+</script>
+</body>
+</html>
